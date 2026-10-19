@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #000000;
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #000000;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure proper white text & icons inside black/dark containers & buttons */
+.text-white,
+.text-white *,
+.bg-black,
+.bg-black *,
+[class*="bg-black"] *,
+.bg-gray-900,
+.bg-gray-900 * {
+  color: #ffffff;
+}
+
+/* Icons inside white text / black containers should be white */
+.text-white svg,
+.bg-black svg,
+[class*="bg-black"] svg,
+.bg-gray-900 svg {
+  stroke: #ffffff;
+}
+
+/* Technical Article Typography */
+.gfg-article-content {
+  color: #000000;
+  font-size: 1.075rem;
+  line-height: 1.85;
+}
+
+.gfg-article-content h1 {
+  color: #000000;
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.gfg-article-content h2 {
+  color: #000000;
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.gfg-article-content h3 {
+  color: #000000;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.gfg-article-content p {
+  color: #111827;
+  font-size: 1.075rem;
+  line-height: 1.85;
+  margin-bottom: 1.35rem;
+}
+
+.gfg-article-content strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+.gfg-article-content ul {
+  list-style-type: disc;
+  padding-left: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.gfg-article-content ol {
+  list-style-type: decimal;
+  padding-left: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.gfg-article-content li {
+  color: #111827;
+  margin-bottom: 0.5rem;
+  line-height: 1.75;
+}
+
+.gfg-article-content blockquote {
+  border-left: 4px solid #000000;
+  background-color: #f8fafc;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #000000;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.gfg-article-content pre {
+  background-color: #18181b;
+  color: #f4f4f5 !important;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.925rem;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+  border: 1px solid #3f3f46;
+}
+
+.gfg-article-content pre code,
+.gfg-article-content pre span {
+  color: #f4f4f5 !important;
+}
+
+.gfg-article-content code:not(pre code) {
+  background-color: #f3f4f6;
+  color: #000000;
+  font-weight: 700;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  border: 1px solid #e5e7eb;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
 }
