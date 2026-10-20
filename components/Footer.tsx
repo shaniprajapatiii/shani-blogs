@@ -98,7 +98,7 @@ export function Footer() {
 
         <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-600">
           <p>© {new Date().getFullYear()} SUMMATION. Real database-backed articles. All rights reserved.</p>
-          <p className="font-semibold text-black">Built with Next.js, Prisma & Tailwind CSS.</p>
+          <p className="font-semibold text-black">Built with Next.js, MongoDB, Prisma & Tailwind CSS.</p>
         </div>
       </div>
     </footer>

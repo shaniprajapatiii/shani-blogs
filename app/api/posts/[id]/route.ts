@@ -8,6 +8,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
+    const user = await getCurrentUser();
     const post = await prisma.post.findFirst({
       where: {
         OR: [{ id }, { slug: id }],
@@ -32,6 +33,10 @@ export async function GET(
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
     }
 
+    if (!post.published && (!user || (post.authorId !== user.id && user.role !== "ADMIN"))) {
+      return NextResponse.json({ error: "Post not found" }, { status: 404 });
+    }
+
     // Increment views safely
     await prisma.post.update({
       where: { id: post.id },
@@ -39,7 +44,6 @@ export async function GET(
     });
 
     // Check if current user liked/bookmarked
-    const user = await getCurrentUser();
     let isLiked = false;
     let isBookmarked = false;
 

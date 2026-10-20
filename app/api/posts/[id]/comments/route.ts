@@ -44,7 +44,7 @@ export async function POST(
       select: { id: true, published: true },
     });
 
-    if (!post) {
+    if (!post || !post.published) {
       return NextResponse.json({ error: "Target article not found." }, { status: 404 });
     }
 

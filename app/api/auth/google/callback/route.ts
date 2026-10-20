@@ -2,10 +2,24 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createSession } from "@/lib/auth";
 
+function sanitizeRedirect(path: string | null): string {
+  if (!path) return "/dashboard";
+  const trimmed = path.trim();
+  if (
+    trimmed.startsWith("/") &&
+    !trimmed.startsWith("//") &&
+    !trimmed.startsWith("/\\") &&
+    !trimmed.includes("://")
+  ) {
+    return trimmed;
+  }
+  return "/dashboard";
+}
+
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
-  const state = searchParams.get("state") || "/dashboard";
+  const state = sanitizeRedirect(searchParams.get("state"));
 
   if (!code) {
     return NextResponse.redirect(new URL("/login?error=GoogleAuthFailed", request.url));
@@ -13,6 +27,9 @@ export async function GET(request: Request) {
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+  if (!clientId || !clientSecret) {
+    return NextResponse.redirect(new URL("/login?error=GoogleAuthNotConfigured", request.url));
+  }
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
   const redirectUri = `${baseUrl}/api/auth/google/callback`;
 
@@ -22,8 +39,8 @@ export async function GET(request: Request) {
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({
         code,
-        client_id: clientId || "",
-        client_secret: clientSecret || "",
+        client_id: clientId,
+        client_secret: clientSecret,
         redirect_uri: redirectUri,
         grant_type: "authorization_code",
       }),
@@ -53,7 +70,7 @@ export async function GET(request: Request) {
         data: {
           name: profile.name || profile.email.split("@")[0],
           email: profile.email.toLowerCase(),
-          image: profile.picture || `https://api.dicebear.com/7.x/notionists/svg?seed=${profile.email}`,
+          image: profile.picture || null,
           role: "USER",
           provider: "google",
         },

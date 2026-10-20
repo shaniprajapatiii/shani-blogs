@@ -64,14 +64,11 @@ export async function POST(request: Request) {
     }
 
     const passwordHash = await hashPassword(password);
-    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${encodeURIComponent(cleanName)}`;
-
     const user = await prisma.user.create({
       data: {
         name: cleanName,
         email: cleanEmail,
         passwordHash,
-        image: avatarUrl,
         role: "USER",
         provider: "credentials",
       },

@@ -11,7 +11,11 @@ export const env = {
     return process.env.NODE_ENV === "production";
   },
   get DATABASE_URL(): string {
-    return process.env.DATABASE_URL || "file:./dev.db";
+    const databaseUrl = process.env.DATABASE_URL;
+    if (this.IS_PRODUCTION && !databaseUrl) {
+      throw new Error("DATABASE_URL must be set to a MongoDB connection string in production.");
+    }
+    return databaseUrl || "mongodb://127.0.0.1:27017/summation";
   },
   get APP_URL(): string {
     return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
