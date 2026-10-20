@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getGoogleRedirectUri } from "@/lib/google-oauth";
 
 function sanitizeRedirect(path: string | null): string {
   if (!path) return "/dashboard";
@@ -20,8 +21,7 @@ export async function GET(request: Request) {
 
   const googleClientId = process.env.GOOGLE_CLIENT_ID;
   const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
-  const redirectUri = `${baseUrl}/api/auth/google/callback`;
+  const redirectUri = getGoogleRedirectUri(request);
 
   // Real Google OAuth 2.0 redirection
   if (googleClientId && googleClientSecret) {

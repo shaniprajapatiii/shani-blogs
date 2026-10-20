@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { createSession } from "@/lib/auth";
+import { getGoogleRedirectUri } from "@/lib/google-oauth";
 
 function sanitizeRedirect(path: string | null): string {
   if (!path) return "/dashboard";
@@ -30,8 +31,7 @@ export async function GET(request: Request) {
   if (!clientId || !clientSecret) {
     return NextResponse.redirect(new URL("/login?error=GoogleAuthNotConfigured", request.url));
   }
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
-  const redirectUri = `${baseUrl}/api/auth/google/callback`;
+  const redirectUri = getGoogleRedirectUri(request);
 
   try {
     const tokenRes = await fetch("https://oauth2.googleapis.com/token", {

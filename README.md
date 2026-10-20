@@ -28,12 +28,17 @@ Visit [http://localhost:3000](http://localhost:3000) to view the platform.
 
 ---
 
-## 🔐 Authentication
+For Google OAuth, add the callback URL for every origin where the app runs under
+**Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client IDs**:
 
-There are no demo accounts, hard-coded users, or seeded articles. Create an account through
-the registration page, or configure Google OAuth with real credentials in `.env`.
-Administrator access must be granted directly in MongoDB by changing a trusted user's `role`
-to `ADMIN`; it is never created by the application or exposed through registration.
+```text
+http://localhost:3000/api/auth/google/callback
+https://your-production-domain.example/api/auth/google/callback
+```
+
+The app builds the callback URL from the origin of the current request, so the URL in Google
+Cloud must match the browser's scheme, hostname, port, and path exactly. Do not add a trailing
+slash or use a different domain alias.
 
 ---
 
