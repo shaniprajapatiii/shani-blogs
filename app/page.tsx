@@ -7,7 +7,7 @@ import {
   PenTool,
   BookOpen,
   Cpu,
-  Sparkles,
+  WandSparkles,
   Terminal,
   GraduationCap,
   ArrowRight,
@@ -24,6 +24,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+
   const [featuredPost, latestPosts, categoriesCount] = await Promise.all([
     prisma.post.findFirst({
       where: { published: true, featured: true },
@@ -32,6 +33,7 @@ export default async function HomePage() {
         _count: { select: { likes: true, comments: true, bookmarks: true } },
       },
     }),
+
     prisma.post.findMany({
       where: { published: true },
       orderBy: { createdAt: "desc" },
@@ -41,6 +43,7 @@ export default async function HomePage() {
         _count: { select: { likes: true, comments: true, bookmarks: true } },
       },
     }),
+
     prisma.post.groupBy({
       by: ["category"],
       where: { published: true },
@@ -53,7 +56,7 @@ export default async function HomePage() {
 
   const categoryIcons: Record<string, React.ReactNode> = {
     Technology: <Cpu className="w-5 h-5 text-blue-600" />,
-    AI: <Sparkles className="w-5 h-5 text-purple-600" />,
+    AI: <WandSparkles className="w-5 h-5 text-purple-600" />,
     Coding: <Terminal className="w-5 h-5 text-emerald-600" />,
     "College Life": <GraduationCap className="w-5 h-5 text-amber-600" />,
   };
@@ -67,7 +70,17 @@ export default async function HomePage() {
           <div className="flex -space-x-1.5 overflow-hidden">
             <img
               className="inline-block h-6 w-6 rounded-full border-2 border-white object-cover"
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&h=60&fit=crop"
+              src="https://i.pravatar.cc/400?img=64"
+              alt="Author"
+            />
+            <img
+              className="inline-block h-6 w-6 rounded-full border-2 border-white object-cover"
+              src="https://i.pravatar.cc/400?img=65"
+              alt="Author"
+            />
+            <img
+              className="inline-block h-6 w-6 rounded-full border-2 border-white object-cover"
+              src="https://i.pravatar.cc/400?img=38"
               alt="Author"
             />
           </div>
@@ -78,10 +91,7 @@ export default async function HomePage() {
 
         {/* Hero Title */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-black tracking-tight max-w-5xl mx-auto leading-[1.12]">
-          Stories, Journeys, and Ideas for the{" "}
-          <span className="underline decoration-black decoration-4 underline-offset-8">
-            Creatively Curious
-          </span>
+          Stories, Journeys, and Ideas for the Creatively Curious
         </h1>
 
         <p className="mt-6 text-base sm:text-xl text-black max-w-3xl mx-auto leading-relaxed font-normal">
@@ -100,7 +110,7 @@ export default async function HomePage() {
             />
             <button
               type="submit"
-              className="absolute right-2 px-5 py-2 bg-black hover:bg-gray-800 text-white text-xs font-bold rounded-lg transition-colors shadow-sm"
+              className="absolute right-2 px-7 py-2 bg-black hover:bg-gray-800 text-white text-xs font-bold rounded-lg transition-colors shadow-sm"
             >
               Search
             </button>
@@ -152,9 +162,11 @@ export default async function HomePage() {
             { name: "AI", desc: "Transformers & LLM Benchmarks" },
             { name: "Coding", desc: "TypeScript & Clean Architecture" },
             { name: "College Life", desc: "Internships & Career Prep" },
-          ].map((cat) => {
-            const count =
-              categoriesCount.find((c) => c.category === cat.name)?._count._all || 0;
+          ]
+          .map((cat) => {
+
+            const count = categoriesCount.find((c) => c.category === cat.name)?._count._all || 0;
+
             return (
               <Link
                 key={cat.name}
@@ -214,7 +226,7 @@ export default async function HomePage() {
       <section className="py-20 bg-gray-50 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded bg-black text-white font-mono">
+            <span className="px-3 py-1 text-sm font-bold uppercase tracking-wider rounded bg-black text-white font-mono">
               About Summation
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-black mt-4 leading-tight">
@@ -324,7 +336,7 @@ export default async function HomePage() {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/create"
-              className="px-5 py-3 rounded-lg text-sm font-bold bg-white text-black hover:bg-gray-100 transition-colors shadow-sm"
+              className="px-5 py-3 rounded-lg text-sm font-bold border border-gray-500 text-white hover:bg-gray-900 transition-colors"
             >
               Start Writing
             </Link>
