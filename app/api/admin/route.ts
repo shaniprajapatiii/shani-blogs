@@ -9,6 +9,7 @@ export async function GET() {
       return NextResponse.json({ error: "Forbidden: Admin access required" }, { status: 403 });
     }
 
+    // Fetching admin stats in parallel
     const [totalUsers, totalPosts, totalComments, totalLikes, recentUsers, allPosts] =
       await Promise.all([
         prisma.user.count(),
